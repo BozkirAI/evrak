@@ -1,5 +1,12 @@
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/brand/bozkiredu-white.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/brand/bozkiredu-black.png" />
+    <img alt="BozkırEdu" src="./public/brand/bozkiredu-black.png" width="320" />
+  </picture>
+</p>
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./public/brand/bozkiredu-white.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./public/brand/bozkiredu-black.svg" />
     <img alt="BozkırEdu" src="./public/brand/bozkiredu-black.svg" width="280" />
