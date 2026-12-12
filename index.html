@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="./brand/favicon.svg" />
+    <link rel="icon" type="image/png" href="./brand/favicon.png" />
+    <link rel="apple-touch-icon" href="./brand/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      try {
+        var preset = localStorage.getItem("bozkiredu-theme-preset");
+        var legacy = localStorage.getItem("color-scheme");
+        var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var chosen =
+          preset ||
+          (legacy === "dark"
+            ? "bw-dark"
+            : legacy === "light"
+              ? "bw-light"
+              : osDark
+                ? "bw-dark"
+                : "bw-light");
+        var darkPresets = {
+          "bw-dark": "#000000",
+          midnight: "#0b0f17",
+          terminal: "#070c09",
+          nordic: "#111821",
+          forest: "#111a14",
+          amber: "#14100c",
+        };
+        var lightPresets = {
+          "bw-light": "#ffffff",
+          paper: "#f7f4ec",
+          latte: "#f5eee6",
+          slate: "#f2f5f8",
+        };
+        var validPreset =
+          darkPresets[chosen] || lightPresets[chosen]
+            ? chosen
+            : osDark
+              ? "bw-dark"
+              : "bw-light";
+        var isDark = Boolean(darkPresets[validPreset]);
+        var mode = isDark ? "dark" : "light";
+        var tcColor = darkPresets[validPreset] || lightPresets[validPreset] || "#ffffff";
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.dataset.preset = validPreset;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute("content", mode);
+        var tc = document.createElement("meta");
+        tc.name = "theme-color";
+        tc.id = "theme-color-override";
+        tc.content = tcColor;
+        document.head.appendChild(tc);
+      } catch (e) {}
+    </script>
+    <style>
+      #boot-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #ffffff;
+        color: #000000;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        transition: opacity 180ms ease;
+      }
+      html[data-theme="dark"] #boot-screen {
+        background: #000000;
+        color: #ffffff;
+      }
+      #boot-screen[data-ready="true"] {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .boot-mark {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 24px;
+        letter-spacing: -0.03em;
+      }
+      .boot-light {
+        font-weight: 300;
+      }
+      .boot-emphasis {
+        font-weight: 800;
+        font-style: italic;
+      }
+      .boot-badge {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border: 1px solid currentColor;
+        border-radius: 6px;
+        padding: 2px 7px;
+      }
+      .boot-bar {
+        width: 120px;
+        height: 2px;
+        background: currentColor;
+        opacity: 0.35;
+        border-radius: 2px;
+      }
+      @media print {
+        #boot-screen {
+          display: none !important;
+        }
+      }
+    </style>
+    <title>BozkırEdu Evrak — Zümre, Veli Toplantısı, Kulüp Tutanağı ve Rubrik Stüdyosu</title>
+    <meta
+      name="description"
+      content="Öğretmenler için ücretsiz, reklamsız, sunucusuz ve çevrimdışı PWA okul evrakı stüdyosu: zümre tutanağı, veli toplantısı imza çizelgesi, performans rubriği ve kulüp planı A4 PDF çıktısı."
+    />
+    <meta
+      name="keywords"
+      content="zümre öğretmenler kurulu tutanağı, veli toplantısı tutanağı, veli imza çizelgesi, performans rubriği, dereceli puanlama anahtarı, kulüp etkinlik planı, öğretmen evrak stüdyosu, A4 PDF tutanak, BozkırEdu Evrak"
+    />
+    <meta name="author" content="Deniz Çınar Güven" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://evrak.bozkiredu.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="BozkırEdu Evrak" />
+    <meta
+      property="og:title"
+      content="BozkırEdu Evrak — Zümre, Veli Toplantısı, Kulüp Tutanağı ve Rubrik Stüdyosu"
+    />
+    <meta
+      property="og:description"
+      content="Öğretmenler için tamamen ücretsiz, reklamsız, sunucusuz ve çevrimdışı A4 okul evrakı stüdyosu. Tek tıkla vektörel A4 PDF yazdır, taslakları cihazında sakla."
+    />
+    <meta property="og:url" content="https://evrak.bozkiredu.org/" />
+    <meta property="og:image" content="https://evrak.bozkiredu.org/brand/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="BozkırEdu Evrak resmi okul tutanağı ve rubrik hazırlama stüdyosu arayüzü"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="BozkırEdu Evrak — Zümre, Veli Toplantısı, Kulüp Tutanağı ve Rubrik Stüdyosu"
+    />
+    <meta
+      name="twitter:description"
+      content="Öğretmenler için ücretsiz, reklamsız, sunucusuz ve çevrimdışı PWA tutanak ve rubrik stüdyosu. Vektörel A4 PDF çıktısı ve isteğe bağlı OpenRouter BYOK desteği."
+    />
+    <meta name="twitter:image" content="https://evrak.bozkiredu.org/brand/og-cover.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "BozkırEdu Evrak",
+            "alternateName": "BozkırEdu Öğretmen Evrak Stüdyosu",
+            "url": "https://evrak.bozkiredu.org/",
+            "description": "Öğretmenler için ücretsiz, reklamsız, sunucusuz ve çevrimdışı çalışabilen PWA zümre öğretmenler kurulu tutanağı, veli toplantısı tutanağı ve imza çizelgesi, ders içi performans rubriği ve kulüp etkinlik planı hazırlama stüdyosu.",
+            "inLanguage": "tr",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Deniz Çınar Güven"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "TRY"
+            },
+            "featureList": [
+              "Zümre Öğretmenler Kurulu Tutanağı şablonu",
+              "Veli Toplantısı Tutanağı ve İmza Çizelgesi şablonu",
+              "Ders İçi Performans ve Proje Rubriği şablonu",
+              "Kulüp veya Etkinlik Plan Formu şablonu",
+              "Vektörel A4 yazdırma ve PDF kaydetme",
+              "IndexedDB ve localStorage yerel taslak deposu",
+              "JSON yedekleme, Markdown ve düz metin dışa aktarma",
+              "İsteğe bağlı ücretsiz OpenRouter BYOK taslak asistanı"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "BozkırEdu Evrak internetsiz ve API anahtarı olmadan çalışır mı?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet. Dört resmi okul şablonu, canlı A4 önizleme, vektörel A4 PDF yazdırma, IndexedDB taslak kaydı ve JSON/Markdown dışa aktarma özellikleri hiçbir API anahtarı veya internet bağlantısı olmadan tarayıcıda çalışır."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Hazırlanan tutanaklar veya OpenRouter API anahtarı bir sunucuya gönderilir mi?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hayır. BozkırEdu Evrak sunucusuzdur. Taslaklar ve isteğe bağlı girilen OpenRouter API anahtarı yalnızca kendi tarayıcınızda saklanır; yapay zekâ taslak üretimi yalnızca siz istediğinizde doğrudan OpenRouter API uç noktasına istek atar."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Koyu temada A4 belge çıktısı koyu mu yazdırılır?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hayır. Arayüz koyu veya sıcak temada olsa bile canlı A4 belge önizlemesi ve yazdırılan PDF çıktısı her zaman saf beyaz kâğıt ve keskin siyah mürekkep olarak oluşturulur."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="boot-screen" role="status" aria-label="BozkırEdu Evrak yükleniyor">
+      <div class="boot-mark">
+        <span><span class="boot-light">Bozkır</span><span class="boot-emphasis">Edu</span></span>
+        <span class="boot-badge">Evrak</span>
+      </div>
+      <div class="boot-bar" aria-hidden="true"></div>
+    </div>
+    <div id="root"></div>
+    <noscript>
+      <style>
+        #boot-screen {
+          display: none !important;
+        }
+      </style>
+      <main style="max-width:720px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;line-height:1.6">
+        <h1>BozkırEdu Evrak — Resmi Okul Tutanağı ve Rubrik Stüdyosu</h1>
+        <p>
+          Öğretmenler için ücretsiz, reklamsız, sunucusuz ve çevrimdışı çalışabilen A4 evrak
+          stüdyosu: Zümre Öğretmenler Kurulu Tutanağı, Veli Toplantısı Tutanağı ve İmza Çizelgesi,
+          Ders İçi Performans ve Proje Rubriği ile Kulüp veya Etkinlik Plan Formu.
+        </p>
+        <p>Stüdyoyu kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

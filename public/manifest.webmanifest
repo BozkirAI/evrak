@@ -1,0 +1,32 @@
+{
+  "name": "BozkırEdu Evrak — Resmi Okul Tutanağı ve Rubrik Stüdyosu",
+  "short_name": "BozkırEdu Evrak",
+  "description": "Öğretmenler için ücretsiz, reklamsız, sunucusuz ve çevrimdışı PWA zümre tutanağı, veli toplantısı, kulüp planı ve performans rubriği hazırlama stüdyosu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "lang": "tr",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

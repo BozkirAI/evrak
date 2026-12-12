@@ -1,0 +1,38 @@
+{
+  "name": "bozkiredu-evrak",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "BozkırEdu Evrak — Öğretmenler için ücretsiz, reklamsız, sunucusuz ve çevrimdışı PWA zümre, veli toplantısı, kulüp tutanağı ve rubrik hazırlama stüdyosu.",
+  "author": "Deniz Çınar Güven (BozkırAI / BozkırEdu)",
+  "license": "MIT",
+  "homepage": "https://evrak.bozkiredu.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BozkirAI/evrak"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "check:budget": "node scripts/check-budget.mjs",
+    "verify:e2e": "node scripts/verify-playwright.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "preact": "^10.26.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "jsdom": "^26.1.0",
+    "playwright": "^1.52.0",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
