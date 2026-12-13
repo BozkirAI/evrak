@@ -18,7 +18,7 @@
   <img src="./docs/assets/demo.gif" alt="BozkırEdu Evrak canlı A4 önizleme ve tema geçişi demosu" width="840" />
 </p>
 
-BozkırEdu Evrak, öğretmenlerin zümre toplantı tutanağı, veli toplantısı tutanağı ve imza çizelgesi, ders içi performans rubriği ve kulüp etkinlik planı hazırlaması için geliştirilen ücretsiz, reklamsız ve açık kaynaklı bir PWA uygulamasıdır. Uygulama tamamen tarayıcıda çalışır; üyelik, sunucu veya API anahtarı istemez.
+BozkırEdu Evrak; öğretmenlerin zümre ve ŞÖK tutanağı, veli toplantısı imza çizelgesi, ortak sınav analiz raporu, EK-5 gezi/etkinlik veli izin belgesi, ders kesim raporu, kulüp planı ve performans rubriği hazırlaması için geliştirilen ücretsiz, reklamsız ve açık kaynaklı bir PWA uygulamasıdır. Uygulama tamamen tarayıcıda çalışır; üyelik, sunucu veya API anahtarı istemez.
 
 ## Temel özellikler
 
@@ -34,7 +34,7 @@ BozkırEdu Evrak, öğretmenlerin zümre toplantı tutanağı, veli toplantısı
 
 ### Okul profili belleği, canlı A4 ve yerel saklama
 - **Okul Profilini Kaydet:** Üst kurum başlığı, okul adı ve müdür bilgisi tarayıcıda saklanıp tüm şablonlara tek tıkla uygulanabilir.
-- Arayüzde koyu, açık veya sıcak okuma temalarından hangisi seçili olursa olsun sağdaki A4 belge önizlemesi ve yazdırılan çıktı her zaman saf beyaz kâğıt (`#ffffff`) ve keskin siyah mürekkep (`#000000`) olarak üretilir.
+- **6 Yüksek Kontrastlı Tema ve Sabit Beyaz A4:** Arayüzde `Beyaz / Siyah`, `Siyah / Beyaz`, `Sıcak Kâğıt`, `Grafit Stüdyo`, `Gece Mürekkebi` veya `Gece Kehribarı` temalarından hangisi seçili olursa olsun sağdaki A4 belge önizlemesi ve yazdırılan çıktı her zaman saf beyaz kâğıt (`#ffffff`) ve keskin siyah mürekkep (`#000000`) olarak üretilir. Belge altında isteğe bağlı evrak numarası ve paraf şeridi yer alır.
 - Ağır PDF kütüphaneleri kullanılmaz. Tarayıcının yerleşik `@media print` motoruyla doğrudan seçilebilir, vektörel A4 PDF çıktısı alınır.
 - Aktif belge `localStorage` içine anlık kaydedilir; adlandırılmış taslaklar `IndexedDB` (tarayıcı desteğine göre `localStorage` yedeğiyle) içinde tutulur.
 - Tüm taslaklar tek tıkla `.json` yedeği olarak dışa aktarılıp başka bir cihaza geri yüklenebilir; aktif belge `.md` (Markdown) veya `.txt` (düz metin) olarak kopyalanabilir ya da indirilebilir.
