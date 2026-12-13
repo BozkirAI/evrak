@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/brand/bozkiredu-white.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/brand/bozkiredu-black.png" />
+    <img alt="BozkırEdu" src="./public/brand/bozkiredu-black.png" width="320" />
+  </picture>
+</p>
+
 <h3 align="center">BozkırEdu Evrak: öğretmenler için ücretsiz, sunucusuz ve çevrimdışı A4 okul evrakı stüdyosu</h3>
 
 <p align="center">
@@ -16,6 +24,10 @@
 
 <p align="center">
   <img src="./docs/assets/demo.gif" alt="BozkırEdu Evrak canlı A4 önizleme ve tema geçişi demosu" width="840" />
+</p>
+
+<p align="center">
+  <img src="./docs/assets/preview.png" alt="BozkırEdu Evrak 8 resmi MEB şablonu ekran görüntüsü (1440x900)" width="840" />
 </p>
 
 BozkırEdu Evrak; öğretmenlerin zümre ve ŞÖK tutanağı, veli toplantısı imza çizelgesi, ortak sınav analiz raporu, EK-5 gezi/etkinlik veli izin belgesi, ders kesim raporu, kulüp planı ve performans rubriği hazırlaması için geliştirilen ücretsiz, reklamsız ve açık kaynaklı bir PWA uygulamasıdır. Uygulama tamamen tarayıcıda çalışır; üyelik, sunucu veya API anahtarı istemez.
