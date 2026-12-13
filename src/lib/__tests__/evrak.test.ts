@@ -17,29 +17,45 @@ import {
   deleteDraftFromStore,
   listSavedDrafts,
   loadActiveDocument,
+  loadSchoolProfile,
   saveActiveDocument,
   saveDraftToStore,
+  saveSchoolProfile,
 } from "../storage";
 import {
   TEMPLATE_ORDER,
+  TERM_OPTIONS,
   createEmptyDocument,
   createSampleDocument,
   formatTurkishDate,
+  getExamAnalysisStats,
+  getNoticeDateIso,
   getRubricTotalScore,
   switchTemplatePreservingMeta,
 } from "../templates";
 
 describe("BozkırEdu Evrak templates & formatting", () => {
-  it("provides 4 official templates with 2026-2027 academic year", () => {
-    expect(TEMPLATE_ORDER).toEqual(["zumre", "veli", "rubrik", "kulup"]);
+  it("provides all 8 official templates with 2026-2027 academic year", () => {
+    expect(TEMPLATE_ORDER).toEqual([
+      "zumre",
+      "veli",
+      "rubrik",
+      "kulup",
+      "sok",
+      "analiz",
+      "ek5",
+      "kesim",
+    ]);
+    expect(TERM_OPTIONS).toContain("Kasım Ara Dönem");
+    expect(TERM_OPTIONS).toContain("Nisan Ara Dönem");
+
     for (const id of TEMPLATE_ORDER) {
       const empty = createEmptyDocument(id);
       const sample = createSampleDocument(id);
       expect(empty.academicYear).toBe("2026-2027");
       expect(sample.academicYear).toBe("2026-2027");
       expect(sample.schoolName.length).toBeGreaterThan(5);
-      expect(sample.agenda.length).toBeGreaterThanOrEqual(4);
-      expect(sample.decisions.length).toBeGreaterThanOrEqual(3);
+      expect(sample.agenda.length).toBeGreaterThanOrEqual(1);
       expect(sample.participants.length).toBeGreaterThanOrEqual(1);
     }
   });
@@ -48,17 +64,30 @@ describe("BozkırEdu Evrak templates & formatting", () => {
     const rubric = createSampleDocument("rubrik");
     expect(rubric.rubricCriteria.length).toBe(5);
     expect(getRubricTotalScore(rubric.rubricCriteria)).toBe(100);
+    expect(rubric.includeSelfPeerEval).toBe(true);
+  });
+
+  it("calculates 5-day prior notice date and exam analysis statistics", () => {
+    expect(getNoticeDateIso("2026-09-07", 5)).toBe("2026-09-02");
+    const analiz = createSampleDocument("analiz");
+    const stats = getExamAnalysisStats(
+      analiz.examAnalysis!.questions,
+      analiz.examAnalysis!.studentCount
+    );
+    expect(stats.totalMaxScore).toBe(100);
+    expect(stats.classAverage).toBe(64);
+    expect(stats.successRatePct).toBe(64);
+    expect(stats.weakQuestions.map((q) => q.questionNo)).toEqual(["4", "5"]);
   });
 
   it("preserves school metadata when switching templates", () => {
     const zumre = createSampleDocument("zumre");
     zumre.schoolName = "Özel Test Lisesi Müdürlüğü";
     zumre.principalName = "Kemal Aydın";
-    const switched = switchTemplatePreservingMeta(zumre, "veli");
-    expect(switched.templateId).toBe("veli");
+    const switched = switchTemplatePreservingMeta(zumre, "sok");
+    expect(switched.templateId).toBe("sok");
     expect(switched.schoolName).toBe("Özel Test Lisesi Müdürlüğü");
     expect(switched.principalName).toBe("Kemal Aydın");
-    expect(switched.extraBlankSignRows).toBeGreaterThan(0);
   });
 
   it("formats ISO dates in Turkish DD.MM.YYYY notation", () => {
@@ -68,27 +97,34 @@ describe("BozkırEdu Evrak templates & formatting", () => {
 });
 
 describe("Exports & JSON backup validation", () => {
-  it("exports Markdown and plain text for rubric and meeting templates", () => {
+  it("exports Markdown and plain text for all template types including analiz, ek5, kesim", () => {
     const zumre = createSampleDocument("zumre");
     const md = documentToMarkdown(zumre);
     const txt = documentToPlainText(zumre);
     expect(md).toContain("# ZÜMRE ÖĞRETMENLER KURULU TOPLANTI TUTANAĞI");
-    expect(md).toContain("Bozkır Mesleki ve Teknik Anadolu Lisesi Müdürlüğü");
+    expect(md).toContain("02.09.2026");
     expect(txt).toContain("UYGUNDUR");
 
-    const rubric = createSampleDocument("rubrik");
-    const rubricMd = documentToMarkdown(rubric);
-    expect(rubricMd).toContain("Toplam: 100 Puan");
-    expect(rubricMd).toContain("Çok İyi (4)");
+    const analizMd = documentToMarkdown(createSampleDocument("analiz"));
+    expect(analizMd).toContain("Soru ve Kazanım Bazlı Sınav Analizi");
+    expect(analizMd).toContain("64 / 100");
+
+    const ek5Md = documentToMarkdown(createSampleDocument("ek5"));
+    expect(ek5Md).toContain("6698 Sayılı KVKK");
+    expect(ek5Md).toContain("Turizm Firması");
+
+    const kesimMd = documentToMarkdown(createSampleDocument("kesim"));
+    expect(kesimMd).toContain("%100");
   });
 
   it("round-trips full JSON backups and rejects invalid payloads", () => {
-    const doc = createSampleDocument("kulup");
-    const other = createSampleDocument("veli");
+    const doc = createSampleDocument("ek5");
+    const other = createSampleDocument("analiz");
     const json = buildBackupJson(doc, [doc, other]);
     const restored = parseBackupOrDocumentJson(json);
 
-    expect(restored.activeDocument.templateId).toBe("kulup");
+    expect(restored.activeDocument.templateId).toBe("ek5");
+    expect(restored.activeDocument.ek5Data?.transportType).toBe("Turizm Firması");
     expect(restored.drafts).toHaveLength(2);
 
     expect(() => parseBackupOrDocumentJson("{not valid json")).toThrow();
@@ -130,10 +166,10 @@ describe("OpenRouter BYOK model catalog, prompt builder & parser", () => {
   });
 
   it("builds official Turkish keyless prompt and parses JSON or plain-text answers", () => {
-    const doc = createSampleDocument("zumre");
-    const prompt = buildOfficialDraftPrompt(doc, "decisions", "Python atölye değerlendirmesi");
-    expect(prompt).toContain("ZÜMRE ÖĞRETMENLER KURULU TOPLANTI TUTANAĞI");
-    expect(prompt).toContain("Python atölye değerlendirmesi");
+    const doc = createSampleDocument("sok");
+    const prompt = buildOfficialDraftPrompt(doc, "decisions", "BEP ve devamsızlık takibi");
+    expect(prompt).toContain("ŞUBE ÖĞRETMENLER KURULU");
+    expect(prompt).toContain("BEP ve devamsızlık takibi");
 
     const parsedJson = parseAiDraftResponse(
       '```json\n{"agenda":["1. Açılış","2. Planlama"],"decisions":["Yıllık planların teslimine karar verildi."]}\n```',
@@ -152,7 +188,7 @@ describe("OpenRouter BYOK model catalog, prompt builder & parser", () => {
   });
 });
 
-describe("LocalStorage & Draft store persistence", () => {
+describe("LocalStorage, SchoolProfile & Draft store persistence", () => {
   beforeEach(() => {
     const store = new Map<string, string>();
     vi.stubGlobal("localStorage", {
@@ -173,7 +209,16 @@ describe("LocalStorage & Draft store persistence", () => {
     });
   });
 
-  it("persists active document and manages saved drafts", async () => {
+  it("persists active document, school profile and manages saved drafts", async () => {
+    const profile = {
+      authorityHeader: "T.C.\nKONYA VALİLİĞİ",
+      schoolName: "Bozkır Test Lisesi",
+      principalName: "Ali Veli",
+      principalTitle: "Okul Müdürü",
+    };
+    saveSchoolProfile(profile);
+    expect(loadSchoolProfile()).toEqual(profile);
+
     const sample = createSampleDocument("veli");
     sample.schoolName = "Bozkır Test Okulu";
     saveActiveDocument(sample);

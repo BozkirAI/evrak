@@ -1,6 +1,20 @@
-export type TemplateId = "zumre" | "veli" | "rubrik" | "kulup";
+export type TemplateId =
+  | "zumre"
+  | "veli"
+  | "rubrik"
+  | "kulup"
+  | "sok"
+  | "analiz"
+  | "ek5"
+  | "kesim";
 
-export type TermOption = "1. Dönem" | "2. Dönem" | "Sene Başı" | "Sene Sonu";
+export type TermOption =
+  | "1. Dönem"
+  | "2. Dönem"
+  | "Sene Başı"
+  | "Sene Sonu"
+  | "Kasım Ara Dönem"
+  | "Nisan Ara Dönem";
 
 export type PaperFont = "serif" | "sans";
 
@@ -11,6 +25,13 @@ export type ThemePresetId =
   | "slate"
   | "midnight"
   | "amber";
+
+export interface SchoolProfile {
+  authorityHeader: string;
+  schoolName: string;
+  principalName: string;
+  principalTitle: string;
+}
 
 export interface ParticipantRow {
   id: string;
@@ -27,6 +48,46 @@ export interface RubricCriterion {
   level2: string;
   level3: string;
   level4: string;
+}
+
+export interface ExamQuestionRow {
+  id: string;
+  questionNo: string;
+  outcome: string;
+  maxScore: number;
+  avgScore: number;
+}
+
+export interface ExamAnalysisData {
+  studentCount: number;
+  questions: ExamQuestionRow[];
+}
+
+export type TransportType =
+  | "Okul Servisi"
+  | "Turizm Firması"
+  | "Toplu Taşıma"
+  | "Diğer";
+
+export interface Ek5PermissionData {
+  eventName: string;
+  destination: string;
+  departureTime: string;
+  returnTime: string;
+  transportType: TransportType;
+  transportOther: string;
+  responsibleTeachers: string;
+  doublePerPage: boolean;
+}
+
+export interface KesimReportData {
+  plannedHours: number;
+  taughtHours: number;
+  curriculumCompletionPct: number;
+  totalStudents: number;
+  passingStudents: number;
+  uncoveredTopicsReason: string;
+  textbookStatus: string;
 }
 
 export interface EvrakDocument {
@@ -53,6 +114,13 @@ export interface EvrakDocument {
   participants: ParticipantRow[];
   extraBlankSignRows: number;
   paperFont: PaperFont;
+  kvkkConsentIncluded?: boolean;
+  includeSelfPeerEval?: boolean;
+  includeCallNotice?: boolean;
+  showFooterPageInfo?: boolean;
+  examAnalysis?: ExamAnalysisData;
+  ek5Data?: Ek5PermissionData;
+  kesimData?: KesimReportData;
   updatedAt: string;
 }
 

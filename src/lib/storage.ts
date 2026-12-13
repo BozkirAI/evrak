@@ -1,8 +1,9 @@
-import type { EvrakDocument } from "../types/document";
+import type { EvrakDocument, SchoolProfile } from "../types/document";
 import { createSampleDocument } from "./templates";
 
 export const ACTIVE_DOC_KEY = "bozkiredu-evrak-active-v1";
 export const DRAFTS_FALLBACK_KEY = "bozkiredu-evrak-drafts-v1";
+export const SCHOOL_PROFILE_KEY = "bozkiredu-evrak-school-profile-v1";
 const DB_NAME = "bozkiredu-evrak-db";
 const DB_VERSION = 1;
 const STORE_NAME = "drafts";
@@ -59,13 +60,21 @@ export function loadActiveDocument(): EvrakDocument {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<EvrakDocument>;
       if (parsed && parsed.templateId && Array.isArray(parsed.agenda)) {
+        const base = createSampleDocument(parsed.templateId);
         return {
-          ...createSampleDocument(parsed.templateId),
+          ...base,
           ...parsed,
-          agenda: Array.isArray(parsed.agenda) ? parsed.agenda : [],
-          decisions: Array.isArray(parsed.decisions) ? parsed.decisions : [],
-          rubricCriteria: Array.isArray(parsed.rubricCriteria) ? parsed.rubricCriteria : [],
-          participants: Array.isArray(parsed.participants) ? parsed.participants : [],
+          agenda: Array.isArray(parsed.agenda) ? parsed.agenda : base.agenda,
+          decisions: Array.isArray(parsed.decisions) ? parsed.decisions : base.decisions,
+          rubricCriteria: Array.isArray(parsed.rubricCriteria)
+            ? parsed.rubricCriteria
+            : base.rubricCriteria,
+          participants: Array.isArray(parsed.participants)
+            ? parsed.participants
+            : base.participants,
+          examAnalysis: parsed.examAnalysis ?? base.examAnalysis,
+          ek5Data: parsed.ek5Data ?? base.ek5Data,
+          kesimData: parsed.kesimData ?? base.kesimData,
         };
       }
     }
@@ -78,6 +87,39 @@ export function loadActiveDocument(): EvrakDocument {
 export function saveActiveDocument(doc: EvrakDocument): void {
   try {
     localStorage.setItem(ACTIVE_DOC_KEY, JSON.stringify(doc));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function loadSchoolProfile(): SchoolProfile | null {
+  try {
+    const raw = localStorage.getItem(SCHOOL_PROFILE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SchoolProfile>;
+    if (!parsed || typeof parsed !== "object") return null;
+    return {
+      authorityHeader: typeof parsed.authorityHeader === "string" ? parsed.authorityHeader : "",
+      schoolName: typeof parsed.schoolName === "string" ? parsed.schoolName : "",
+      principalName: typeof parsed.principalName === "string" ? parsed.principalName : "",
+      principalTitle: typeof parsed.principalTitle === "string" ? parsed.principalTitle : "Okul Müdürü",
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function saveSchoolProfile(profile: SchoolProfile): void {
+  try {
+    localStorage.setItem(SCHOOL_PROFILE_KEY, JSON.stringify(profile));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function clearSchoolProfile(): void {
+  try {
+    localStorage.removeItem(SCHOOL_PROFILE_KEY);
   } catch {
     // ignore storage errors
   }
@@ -114,7 +156,6 @@ export async function saveDraftToStore(doc: EvrakDocument): Promise<EvrakDocumen
     updatedAt: new Date().toISOString(),
   };
 
-  // Always update localStorage mirror first
   const localDrafts = readLocalFallbackDrafts().filter((item) => item.id !== stamped.id);
   const nextLocal = sortByNewest([stamped, ...localDrafts]);
   writeLocalFallbackDrafts(nextLocal);

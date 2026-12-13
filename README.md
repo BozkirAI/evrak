@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/%C5%9Eablon-4%20Resmi%20Form-000000?style=flat-square" alt="4 Resmi Form" />
+  <img src="https://img.shields.io/badge/%C5%9Eablon-8%20Resmi%20Form-000000?style=flat-square" alt="8 Resmi Form" />
   <img src="https://img.shields.io/badge/%C3%87%C4%B1kt%C4%B1-Vekt%C3%B6rel%20A4%20PDF-000000?style=flat-square" alt="Vektörel A4 PDF" />
   <img src="https://img.shields.io/badge/%C3%87evrimd%C4%B1%C5%9F%C4%B1-PWA%20%2B%20IndexedDB-000000?style=flat-square" alt="Çevrimdışı PWA ve IndexedDB" />
   <img src="https://img.shields.io/badge/Ba%C5%9Flang%C4%B1%C3%A7%20JS-%3C%2060%20kB%20gzip-000000?style=flat-square" alt="Başlangıç JS 60 kB gzip altı" />
@@ -22,13 +22,18 @@ BozkırEdu Evrak, öğretmenlerin zümre toplantı tutanağı, veli toplantısı
 
 ## Temel özellikler
 
-### Dört hazır resmi okul şablonu
-- **Zümre Öğretmenler Kurulu Tutanağı:** Üst kurum başlığı (T.C., valilik, ilçe MEM), okul adı, `2026-2027` eğitim yılı, dönem, ders/alan, toplantı numarası, sıralanabilir gündem maddeleri, alınan kararlar, dinamik öğretmen imza çizelgesi ve okul müdürü onay bloğu.
-- **Veli Toplantısı Tutanağı ve İmza Çizelgesi:** Şube rehber öğretmeni bilgileri, toplantı gündemi, iş birliği kararları, öğrenci-veli-yakınlık eşleşmeli katılım tablosu ve çıktıya eklenebilir boş imza satırları.
-- **Ders İçi Performans ve Proje Rubriği:** Öğrenci bilgi şeridi, toplam puanı anlık hesaplayan 4 düzeyli dereceli puanlama anahtarı (`Yetersiz`, `Geliştirilebilir`, `İyi`, `Çok İyi`), öğrenme çıktıları ve öğretmen onay alanı.
-- **Kulüp veya Etkinlik Plan Formu:** Etkinliğin amacı, araç-gereç ve güvenlik notu, saatlik etkinlik akışı, görev dağılımı kararları ve danışman öğretmen ile okul müdürü onay bloğu.
+### Sekiz hazır resmi okul şablonu
+- **Zümre Öğretmenler Kurulu Tutanağı:** Üst kurum başlığı (T.C., valilik, ilçe MEM), okul adı, `2026-2027` eğitim yılı, dönem (`Kasım Ara Dönem` ve `Nisan Ara Dönem` dahil), 5 gün önceden tebliğ tarih kaydı ve kopyalanabilir çağrı duyurusu, Türkiye Yüzyılı Maarif Modeli uyumu, DYK ve zümre başkanının izleme-rehberlik desteği.
+- **Veli Toplantısı Tutanağı ve İmza Çizelgesi:** Şube rehber öğretmeni bilgileri, toplantı gündemi, iş birliği kararları, öğrenci-veli-yakınlık eşleşmeli katılım tablosu, 6698 sayılı KVKK görsel paylaşım onay kutusu ve çıktıya eklenebilir boş imza satırları.
+- **Ders İçi Performans ve Proje Rubriği:** Öğrenci bilgi şeridi, toplam puanı anlık hesaplayan 4 düzeyli dereceli puanlama anahtarı (`Yetersiz`, `Geliştirilebilir`, `İyi`, `Çok İyi`), TYMM öz değerlendirme ve yapıcı geri bildirim kutusu.
+- **Kulüp veya Etkinlik Plan Formu:** Etkinliğin amacı, araç-gereç ve güvenlik notu, saatlik etkinlik akışı, 6698 sayılı KVKK onay kutusu ve danışman öğretmen ile okul müdürü onay bloğu.
+- **Şube Öğretmenler Kurulu (ŞÖK) Tutanağı:** Şube akademik başarı, BEP/kaynaştırma öğrencileri, devam-devamsızlık takibi ve telafi kararları.
+- **Ortak Yazılı Sınav Analiz ve Değerlendirme Raporu:** Soru ve kazanım bazlı başarı yüzdesi (%), otomatik sınıf ortalaması hesaplama ve %50 altı kazanımlar için telafi işaretlemesi.
+- **MEB Sosyal Etkinlikler Yönetmeliği EK-5 Veli İzin Belgesi:** Gezi/etkinlik bilgileri, gidiş-dönüş saati, ulaşım seçimi, 6698 sayılı KVKK fotoğraf/video onay kutusu ve tek sayfada 1 tam A4 veya kesim çizgili 2 yarım A5 nüsha seçeneği.
+- **Dönem / Yıl Sonu Ders Kesim Raporu:** Planlanan/işlenen ders saati, müfredat tamamlanma yüzdesi, başarılı öğrenci oranı ve işlenemeyen konuların gerekçe bölümü.
 
-### Canlı A4 önizleme, vektörel PDF ve yerel saklama
+### Okul profili belleği, canlı A4 ve yerel saklama
+- **Okul Profilini Kaydet:** Üst kurum başlığı, okul adı ve müdür bilgisi tarayıcıda saklanıp tüm şablonlara tek tıkla uygulanabilir.
 - Arayüzde koyu, açık veya sıcak okuma temalarından hangisi seçili olursa olsun sağdaki A4 belge önizlemesi ve yazdırılan çıktı her zaman saf beyaz kâğıt (`#ffffff`) ve keskin siyah mürekkep (`#000000`) olarak üretilir.
 - Ağır PDF kütüphaneleri kullanılmaz. Tarayıcının yerleşik `@media print` motoruyla doğrudan seçilebilir, vektörel A4 PDF çıktısı alınır.
 - Aktif belge `localStorage` içine anlık kaydedilir; adlandırılmış taslaklar `IndexedDB` (tarayıcı desteğine göre `localStorage` yedeğiyle) içinde tutulur.

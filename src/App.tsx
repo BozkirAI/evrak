@@ -20,9 +20,11 @@ import {
   getStorageLabel,
   listSavedDrafts,
   loadActiveDocument,
+  loadSchoolProfile,
   mergeDraftsIntoStore,
   saveActiveDocument,
   saveDraftToStore,
+  saveSchoolProfile,
 } from "./lib/storage";
 import {
   TEMPLATE_DEFINITIONS,
@@ -36,12 +38,16 @@ import type {
   AiGeneratedResult,
   EvrakDocument,
   PaperFont,
+  SchoolProfile,
   TemplateId,
 } from "./types/document";
 
 export function App() {
   const { themePreset, resolvedTheme, setThemePreset, toggleTheme } = useTheme();
   const [doc, setDoc] = useState<EvrakDocument>(() => loadActiveDocument());
+  const [schoolProfile, setSchoolProfile] = useState<SchoolProfile | null>(() =>
+    loadSchoolProfile()
+  );
   const [drafts, setDrafts] = useState<EvrakDocument[]>([]);
   const [draftsOpen, setDraftsOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
@@ -58,7 +64,6 @@ export function App() {
     setStatusMessage(msg);
   }, []);
 
-  // Dismiss boot screen once mounted
   useEffect(() => {
     const boot = document.getElementById("boot-screen");
     if (!boot) return;
@@ -69,19 +74,16 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Auto-clear status toast
   useEffect(() => {
     if (!statusMessage) return;
     const timer = window.setTimeout(() => setStatusMessage(null), 4000);
     return () => window.clearTimeout(timer);
   }, [statusMessage]);
 
-  // Autosave active document to localStorage
   useEffect(() => {
     saveActiveDocument(doc);
   }, [doc]);
 
-  // Load saved drafts from IndexedDB / localStorage
   useEffect(() => {
     listSavedDrafts()
       .then((list) => setDrafts(list))
@@ -90,7 +92,6 @@ export function App() {
       });
   }, []);
 
-  // Online/offline + PWA install prompt
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
     const onOffline = () => setIsOnline(false);
@@ -132,14 +133,49 @@ export function App() {
       ...empty,
       id: createUid("doc"),
       paperFont: doc.paperFont,
+      ...(schoolProfile
+        ? {
+            authorityHeader: schoolProfile.authorityHeader,
+            schoolName: schoolProfile.schoolName,
+            principalName: schoolProfile.principalName,
+            principalTitle: schoolProfile.principalTitle,
+          }
+        : {}),
     });
     announce("Yeni boş şablon açıldı.");
+  };
+
+  const handleSaveSchoolProfile = () => {
+    const nextProfile: SchoolProfile = {
+      authorityHeader: doc.authorityHeader,
+      schoolName: doc.schoolName,
+      principalName: doc.principalName,
+      principalTitle: doc.principalTitle,
+    };
+    saveSchoolProfile(nextProfile);
+    setSchoolProfile(nextProfile);
+    announce("Okul profili (antet, okul adı, müdür bilgisi) tarayıcıya kaydedildi.");
+  };
+
+  const handleApplySchoolProfile = () => {
+    if (!schoolProfile) return;
+    setDoc((prev) => ({
+      ...prev,
+      authorityHeader: schoolProfile.authorityHeader,
+      schoolName: schoolProfile.schoolName,
+      principalName: schoolProfile.principalName,
+      principalTitle: schoolProfile.principalTitle,
+      updatedAt: new Date().toISOString(),
+    }));
+    announce("Kayıtlı okul profili belgeye uygulandı.");
   };
 
   const handleSaveDraft = async () => {
     const nextList = await saveDraftToStore(doc);
     setDrafts(nextList);
-    announce(`"${doc.title || TEMPLATE_DEFINITIONS[doc.templateId].shortTitle}" taslağı cihazınıza kaydedildi.`);
+    announce(
+      `"${doc.title || TEMPLATE_DEFINITIONS[doc.templateId].shortTitle}" taslağı cihazınıza kaydedildi.`
+    );
   };
 
   const handleLoadDraft = (target: EvrakDocument) => {
@@ -326,8 +362,8 @@ export function App() {
               className="max-w-2xl text-sm"
               style={{ color: "var(--ink-secondary)" }}
             >
-              Zümre, veli toplantısı, kulüp planı ve performans rubriğini tarayıcında
-              hazırla; vektörel A4 PDF olarak yazdır veya cihazında sakla.
+              Zümre, ŞÖK, veli toplantısı, sınav analizi, EK-5 izin belgesi, ders kesim raporu ve
+              performans rubriğini tarayıcında hazırla; vektörel A4 PDF olarak yazdır.
             </p>
           </div>
 
@@ -374,7 +410,7 @@ export function App() {
           </div>
         </section>
 
-        {/* 4 Official Templates Switcher */}
+        {/* 8 Official Templates Switcher */}
         <TemplateSwitcher
           activeTemplate={doc.templateId}
           onSelectTemplate={handleSelectTemplate}
@@ -389,10 +425,13 @@ export function App() {
           >
             <DocumentEditor
               doc={doc}
+              hasSchoolProfile={Boolean(schoolProfile)}
               onChange={setDoc}
               onFillSample={handleFillSample}
               onResetEmpty={handleResetEmpty}
               onSaveDraft={handleSaveDraft}
+              onSaveSchoolProfile={handleSaveSchoolProfile}
+              onApplySchoolProfile={handleApplySchoolProfile}
               onImportJsonFile={handleImportJsonFile}
               onOpenAssistant={() => setAssistantOpen(true)}
             />
@@ -434,7 +473,7 @@ export function App() {
               </span>
               <span style={{ color: "var(--ink-muted)" }}>·</span>
               <span style={{ color: "var(--ink-secondary)" }}>
-                4 Resmi Okul Şablonu · Vektörel A4 PDF · MIT Lisansı
+                8 Resmi Okul Şablonu · Vektörel A4 PDF · MIT Lisansı
               </span>
             </div>
             <p className="m-0" style={{ color: "var(--ink-muted)" }}>

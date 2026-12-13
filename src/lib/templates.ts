@@ -1,5 +1,8 @@
 import type {
+  Ek5PermissionData,
   EvrakDocument,
+  ExamQuestionRow,
+  KesimReportData,
   RubricCriterion,
   TemplateId,
   TermOption,
@@ -32,6 +35,8 @@ export const TERM_OPTIONS: TermOption[] = [
   "2. Dönem",
   "Sene Başı",
   "Sene Sonu",
+  "Kasım Ara Dönem",
+  "Nisan Ara Dönem",
 ];
 
 export const TEMPLATE_DEFINITIONS: Record<TemplateId, TemplateDefinition> = {
@@ -40,14 +45,14 @@ export const TEMPLATE_DEFINITIONS: Record<TemplateId, TemplateDefinition> = {
     code: "01",
     shortTitle: "Zümre Tutanağı",
     officialTitle: "ZÜMRE ÖĞRETMENLER KURULU TOPLANTI TUTANAĞI",
-    description: "Alan veya ders zümresi gündem, kararlar ve öğretmen imza çizelgesi",
+    description: "Alan/ders zümresi, TYMM uyumu, DYK ve 5 gün tebliğ kaydı",
     chairLabel: "Zümre Başkanı",
     subjectLabel: "Ders / Alan Adı",
     subjectPlaceholder: "Örn. Bilişim Teknolojileri",
     gradeLabel: "Sınıf / Kademe",
     gradePlaceholder: "Örn. 9, 10, 11 ve 12. Sınıflar",
-    summaryLabel: "Açılış ve Genel Değerlendirme Notu",
-    summaryPlaceholder: "Toplantı açılışı, mevzuat dayanağı veya genel değerlendirme notu...",
+    summaryLabel: "Açılış ve Mevzuat Dayanağı Notu",
+    summaryPlaceholder: "Toplantı açılışı, 5 gün önceden yapılan tebliğ ve genel değerlendirme...",
     agendaLabel: "Toplantı Gündem Maddeleri",
     decisionsLabel: "Görüşülen Hususlar ve Alınan Kararlar",
     participantsLabel: "Zümre Öğretmenleri İmza Çizelgesi",
@@ -61,7 +66,7 @@ export const TEMPLATE_DEFINITIONS: Record<TemplateId, TemplateDefinition> = {
     code: "02",
     shortTitle: "Veli Toplantısı",
     officialTitle: "VELİ TOPLANTISI TUTANAĞI VE İMZA ÇİZELGESİ",
-    description: "Şube veli toplantısı gündemi, kararları ve veli katılım imza listesi",
+    description: "Şube veli toplantısı, e-Okul VBS, KVKK onayı ve imza çizelgesi",
     chairLabel: "Sınıf Rehber Öğretmeni",
     subjectLabel: "Toplantı Konusu / Şube",
     subjectPlaceholder: "Örn. 1. Dönem Veli Bilgilendirme Toplantısı",
@@ -82,14 +87,14 @@ export const TEMPLATE_DEFINITIONS: Record<TemplateId, TemplateDefinition> = {
     code: "03",
     shortTitle: "Performans Rubriği",
     officialTitle: "DERS İÇİ PERFORMANS VE PROJE DEĞERLENDİRME RUBRİĞİ",
-    description: "4 düzeyli dereceli puanlama anahtarı, ağırlık toplamı ve öğretmen onayı",
+    description: "4 düzeyli rubrik, TYMM öz/akran değerlendirme ve geri bildirim",
     chairLabel: "Ders Öğretmeni",
     subjectLabel: "Ders ve Görev / Proje Konusu",
     subjectPlaceholder: "Örn. Programlama Temelleri — Algoritma ve Akış Şeması Projesi",
     gradeLabel: "Sınıf / Şube",
     gradePlaceholder: "Örn. 9. Sınıf",
     summaryLabel: "Görev Yönergesi ve Değerlendirme Açıklaması",
-    summaryPlaceholder: "Öğrenciden beklenen ürün, teslim ölçütleri ve değerlendirme açıklaması...",
+    summaryPlaceholder: "Öğrenciden beklenen öğrenme kanıtları ve teslim ölçütleri...",
     agendaLabel: "Ölçülen Öğrenme Çıktıları / Kazanımlar",
     decisionsLabel: "Teslim Kuralları ve Uygulama Notları",
     participantsLabel: "Değerlendirici Öğretmenler",
@@ -103,7 +108,7 @@ export const TEMPLATE_DEFINITIONS: Record<TemplateId, TemplateDefinition> = {
     code: "04",
     shortTitle: "Kulüp / Etkinlik",
     officialTitle: "ÖĞRENCİ KULÜBÜ VE ETKİNLİK PLAN FORMU",
-    description: "Sosyal etkinlik, kulüp çalışma takvimi, görev dağılımı ve okul onayı",
+    description: "Sosyal etkinlik, kulüp takvimi, KVKK ve güvenlik tedbirleri",
     chairLabel: "Danışman Öğretmen",
     subjectLabel: "Kulüp veya Etkinlik Adı",
     subjectPlaceholder: "Örn. Bilim, Fen ve Teknoloji Kulübü — Açık Kaynak Atölyesi",
@@ -119,9 +124,102 @@ export const TEMPLATE_DEFINITIONS: Record<TemplateId, TemplateDefinition> = {
     showParticipantNote: false,
     hasRubric: false,
   },
+  sok: {
+    id: "sok",
+    code: "05",
+    shortTitle: "ŞÖK Tutanağı",
+    officialTitle: "ŞUBE ÖĞRETMENLER KURULU (ŞÖK) TOPLANTI TUTANAĞI",
+    description: "Şube başarı, BEP/kaynaştırma, devamsızlık ve telafi kararları",
+    chairLabel: "Kurul Başkanı (Müdür / Yrd.)",
+    subjectLabel: "Şube Rehber Öğretmeni / Konu",
+    subjectPlaceholder: "Örn. 10-A Şubesi Akademik ve Rehberlik Değerlendirmesi",
+    gradeLabel: "Sınıf / Şube",
+    gradePlaceholder: "Örn. 10-A Şubesi",
+    summaryLabel: "Şube Genel Durum ve BEP Değerlendirme Özeti",
+    summaryPlaceholder: "Şubenin genel başarı, devam-devamsızlık ve kaynaştırma/BEP durumu...",
+    agendaLabel: "ŞÖK Toplantı Gündem Maddeleri",
+    decisionsLabel: "Alınan Pedagojik Tedbirler ve Kararlar",
+    participantsLabel: "Şube Ders Öğretmenleri ve Rehber Öğretmen İmza Çizelgesi",
+    participantNameLabel: "Öğretmen Adı Soyadı",
+    participantRoleLabel: "Okuttuğu Ders / Görev",
+    showParticipantNote: false,
+    hasRubric: false,
+  },
+  analiz: {
+    id: "analiz",
+    code: "06",
+    shortTitle: "Sınav Analizi",
+    officialTitle: "ORTAK YAZILI SINAV ANALİZ VE DEĞERLENDİRME RAPORU",
+    description: "Soru/kazanım başarı %, otomatik sınıf ortalaması ve telafi planı",
+    chairLabel: "Ders Öğretmeni",
+    subjectLabel: "Ders ve Sınav Adı",
+    subjectPlaceholder: "Örn. Nesne Tabanlı Programlama — 1. Dönem 1. Ortak Yazılı",
+    gradeLabel: "Sınıf / Şube",
+    gradePlaceholder: "Örn. 10-A Şubesi",
+    summaryLabel: "Sınav Uygulama ve Ölçme Değerlendirme Özeti",
+    summaryPlaceholder: "Sınav türü (açık uçlu/uygulamalı), kapsamı ve genel gözlemler...",
+    agendaLabel: "Sınavda Ölçülen Temel Öğrenme Çıktıları",
+    decisionsLabel: "Başarısız Kazanımlar İçin İyileştirme ve Telafi Planı",
+    participantsLabel: "Analizi Hazırlayan / Zümre Öğretmenleri",
+    participantNameLabel: "Öğretmen Adı Soyadı",
+    participantRoleLabel: "Branş / Görev",
+    showParticipantNote: false,
+    hasRubric: false,
+  },
+  ek5: {
+    id: "ek5",
+    code: "07",
+    shortTitle: "EK-5 Veli İzin",
+    officialTitle: "MEB SOSYAL ETKİNLİKLER YÖNETMELİĞİ EK-5 VELİ İZİN BELGESİ",
+    description: "Gezi/etkinlik veli muvafakati, ulaşım seçimi ve KVKK onay kutusu",
+    chairLabel: "Sorumlu Öğretmen",
+    subjectLabel: "Etkinlik / Gezi Adı",
+    subjectPlaceholder: "Örn. Konya Bilim Merkezi Teknik Gezisi",
+    gradeLabel: "Katılacak Sınıf / Kulüp",
+    gradePlaceholder: "Örn. 10-A / Bilişim Kulübü",
+    summaryLabel: "Veli Bilgilendirme ve Sorumluluk Metni",
+    summaryPlaceholder: "Sosyal Etkinlikler Yönetmeliği kapsamında veli bilgilendirme metni...",
+    agendaLabel: "Etkinlik Kuralları ve Hatırlatmalar",
+    decisionsLabel: "Acil Durum ve Teslim Notları",
+    participantsLabel: "Görevli / Refakatçi Öğretmenler",
+    participantNameLabel: "Öğretmen Adı Soyadı",
+    participantRoleLabel: "Görevi",
+    showParticipantNote: false,
+    hasRubric: false,
+  },
+  kesim: {
+    id: "kesim",
+    code: "08",
+    shortTitle: "Ders Kesim Raporu",
+    officialTitle: "DÖNEM / YIL SONU DERS KESİM RAPORU",
+    description: "Müfredat işleniş %, ders saati, geçme oranı ve gerekçe raporu",
+    chairLabel: "Ders Öğretmeni",
+    subjectLabel: "Ders Adı",
+    subjectPlaceholder: "Örn. Bilişim Teknolojilerinin Temelleri",
+    gradeLabel: "Sınıf / Şubeler",
+    gradePlaceholder: "Örn. 9-A, 9-B",
+    summaryLabel: "Genel Değerlendirme ve Gelecek Dönem Önerileri",
+    summaryPlaceholder: "Yıllık planın uygulanma durumu ve sonraki dönem için öneriler...",
+    agendaLabel: "Tamamlanan Ünite / Öğrenme Alanları",
+    decisionsLabel: "Zümre ve İdareye Sunulan Öneriler",
+    participantsLabel: "Dersi Okutan Öğretmenler",
+    participantNameLabel: "Öğretmen Adı Soyadı",
+    participantRoleLabel: "Branş",
+    showParticipantNote: false,
+    hasRubric: false,
+  },
 };
 
-export const TEMPLATE_ORDER: TemplateId[] = ["zumre", "veli", "rubrik", "kulup"];
+export const TEMPLATE_ORDER: TemplateId[] = [
+  "zumre",
+  "veli",
+  "rubrik",
+  "kulup",
+  "sok",
+  "analiz",
+  "ek5",
+  "kesim",
+];
 
 export function createUid(prefix = "id"): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
@@ -142,11 +240,84 @@ export function formatTurkishDate(isoDate: string): string {
   return `${match[3]}.${match[2]}.${match[1]}`;
 }
 
+export function getNoticeDateIso(isoDate: string, daysBefore = 5): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((isoDate || "").trim());
+  if (!match) return "";
+  const dt = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  dt.setDate(dt.getDate() - daysBefore);
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const d = String(dt.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export function getRubricTotalScore(criteria: RubricCriterion[]): number {
   return criteria.reduce((sum, row) => {
     const val = Number.isFinite(row.maxScore) ? Math.max(0, row.maxScore) : 0;
     return sum + val;
   }, 0);
+}
+
+export function getExamAnalysisStats(
+  questions: ExamQuestionRow[],
+  studentCount: number
+): {
+  totalMaxScore: number;
+  classAverage: number;
+  successRatePct: number;
+  weakQuestions: Array<ExamQuestionRow & { ratePct: number }>;
+} {
+  const totalMaxScore = questions.reduce(
+    (s, q) => s + (Number.isFinite(q.maxScore) ? Math.max(0, q.maxScore) : 0),
+    0
+  );
+  const classAverage = questions.reduce(
+    (s, q) => s + (Number.isFinite(q.avgScore) ? Math.max(0, q.avgScore) : 0),
+    0
+  );
+  const successRatePct =
+    totalMaxScore > 0 ? Math.round((classAverage / totalMaxScore) * 1000) / 10 : 0;
+
+  const weakQuestions = questions
+    .map((q) => {
+      const ratePct =
+        q.maxScore > 0 ? Math.round((q.avgScore / q.maxScore) * 1000) / 10 : 0;
+      return { ...q, ratePct };
+    })
+    .filter((q) => q.maxScore > 0 && q.ratePct < 50);
+
+  void studentCount;
+  return {
+    totalMaxScore,
+    classAverage: Math.round(classAverage * 100) / 100,
+    successRatePct,
+    weakQuestions,
+  };
+}
+
+function defaultEk5Data(): Ek5PermissionData {
+  return {
+    eventName: "",
+    destination: "",
+    departureTime: "09:00",
+    returnTime: "16:00",
+    transportType: "Okul Servisi",
+    transportOther: "",
+    responsibleTeachers: "",
+    doublePerPage: false,
+  };
+}
+
+function defaultKesimData(): KesimReportData {
+  return {
+    plannedHours: 72,
+    taughtHours: 72,
+    curriculumCompletionPct: 100,
+    totalStudents: 30,
+    passingStudents: 28,
+    uncoveredTopicsReason: "Yıllık plandaki tüm öğrenme çıktıları eksiksiz tamamlanmıştır.",
+    textbookStatus: "MEB ders kitabı ve atölye çalışma föyleri kullanılmıştır.",
+  };
 }
 
 export function createEmptyDocument(templateId: TemplateId): EvrakDocument {
@@ -202,19 +373,25 @@ export function createEmptyDocument(templateId: TemplateId): EvrakDocument {
     authorityHeader: "T.C.\n.... VALİLİĞİ\n.... İlçe Millî Eğitim Müdürlüğü",
     schoolName: "",
     academicYear: "2026-2027",
-    term: "1. Dönem",
+    term: templateId === "kesim" ? "Sene Sonu" : "1. Dönem",
     subject: "",
     gradeClass: "",
     date: getTodayIsoDate(),
     time: "14:30",
-    location: templateId === "veli" ? "Sınıf Dersliği" : "Öğretmenler Odası",
+    location: templateId === "veli" || templateId === "sok" ? "Sınıf Dersliği" : "Öğretmenler Odası",
     docNumber: "1",
     chairName: "",
     principalName: "",
     principalTitle: "Okul Müdürü",
     summaryNote: "",
-    agenda: ["Açılış ve yoklama", "Gündem maddelerinin görüşülmesi", "Dilek, temenniler ve kapanış"],
-    decisions: ["Gündem maddeleri doğrultusunda çalışma takviminin uygulanmasına karar verildi."],
+    agenda:
+      templateId === "ek5"
+        ? ["Etkinlik süresince öğretmen ve rehberlerin uyarılarına uyulacaktır."]
+        : ["Açılış ve yoklama", "Gündem maddelerinin görüşülmesi", "Dilek, temenniler ve kapanış"],
+    decisions:
+      templateId === "ek5"
+        ? []
+        : ["Gündem maddeleri doğrultusunda çalışma takviminin uygulanmasına karar verildi."],
     rubricCriteria: defaultRubric,
     participants: [
       {
@@ -226,6 +403,24 @@ export function createEmptyDocument(templateId: TemplateId): EvrakDocument {
     ],
     extraBlankSignRows: templateId === "veli" ? 6 : 0,
     paperFont: "serif",
+    kvkkConsentIncluded: templateId === "veli" || templateId === "kulup" || templateId === "ek5",
+    includeSelfPeerEval: templateId === "rubrik",
+    includeCallNotice: templateId === "zumre" || templateId === "sok",
+    showFooterPageInfo: true,
+    examAnalysis:
+      templateId === "analiz"
+        ? {
+            studentCount: 28,
+            questions: [
+              { id: createUid("q"), questionNo: "1", outcome: "Temel kavram ve tanımlar", maxScore: 20, avgScore: 15 },
+              { id: createUid("q"), questionNo: "2", outcome: "Problem çözme ve uygulama", maxScore: 25, avgScore: 14 },
+              { id: createUid("q"), questionNo: "3", outcome: "Analiz ve çıkarım yapma", maxScore: 25, avgScore: 11 },
+              { id: createUid("q"), questionNo: "4", outcome: "Ürün / kod / metin oluşturma", maxScore: 30, avgScore: 21 },
+            ],
+          }
+        : undefined,
+    ek5Data: templateId === "ek5" ? defaultEk5Data() : undefined,
+    kesimData: templateId === "kesim" ? defaultKesimData() : undefined,
     updatedAt: nowIso,
   };
 }
@@ -252,24 +447,23 @@ export function createSampleDocument(templateId: TemplateId): EvrakDocument {
       principalName: "Mustafa Yılmaz",
       principalTitle: "Okul Müdürü",
       summaryNote:
-        "2026-2027 eğitim-öğretim yılı 1. dönem başı Bilişim Teknolojileri Alanı Zümre Öğretmenler Kurulu, okul müdürlüğünün yazısı doğrultusunda zümre başkanı yönetiminde aşağıda belirtilen gündem maddelerini görüşmek üzere toplanmıştır.",
+        "MEB Eğitim Kurulları ve Zümreleri Yönergesi uyarınca en az 5 gün önceden tebliğ edilen gündem doğrultusunda, 2026-2027 eğitim-öğretim yılı 1. dönem başı Bilişim Teknolojileri Alanı Zümre Öğretmenler Kurulu toplanmıştır.",
       agenda: [
         "Açılış, yoklama ve yazman seçimi.",
-        "Bir önceki eğitim-öğretim yılı dönem sonu başarı durumunun ve atölye uygulamalarının değerlendirilmesi.",
-        "2026-2027 yılı Türkiye Yüzyılı Maarif Modeli ve güncel öğretim programlarının incelenmesi.",
-        "Ünitelendirilmiş yıllık planların ve atölye temrin dağılımlarının belirlenmesi.",
-        "Ortak yazılı sınav tarihleri, ölçme-değerlendirme ilkeleri ve performans görevi rubriklerinin kararlaştırılması.",
-        "Atölye iş sağlığı ve güvenliği kuralları ile laboratuvar kullanım çizelgesinin planlanması.",
-        "Dilek, temenniler ve kapanış.",
+        "Bir önceki döneme ait zümre kararlarının ve başarı durumunun değerlendirilmesi.",
+        "Türkiye Yüzyılı Maarif Modeli (Erdem–Değer–Eylem çerçevesi, beceri temelli yaklaşım) ve güncel öğretim programlarının incelenmesi.",
+        "Ünitelendirilmiş yıllık planların, Atatürkçülük konularının ve atölye temrin dağılımlarının belirlenmesi.",
+        "Ortak yazılı sınav esasları, sınav analizleri sonrası iyileştirme/telafi çalışmaları ve 4 düzeyli performans rubriklerinin planlanması.",
+        "Destekleme ve Yetiştirme Kursları (DYK), zümre başkanının izleme-rehberlik desteği ve okul-veli iş birliği.",
+        "Atölye iş sağlığı ve güvenliği kuralları, dilek, temenniler ve kapanış.",
       ],
       decisions: [
         "Yazmanlık görevini Ayşe Demir'in yürütmesine oy birliği ile karar verildi.",
-        "9 ve 10. sınıflarda temel algoritma ve programlama kazanımlarının haftalık uygulamalı temrinlerle desteklenmesine karar verildi.",
-        "Ünitelendirilmiş yıllık planların zümre öğretmenleri tarafından ortak hazırlanarak 11 Eylül 2026 Cuma gününe kadar okul idaresine teslim edilmesi kararlaştırıldı.",
-        "1. dönem ortak yazılı sınavlarının açık uçlu ve uygulama destekli sorulardan oluşturulmasına, sınav öncesi en az bir hafta önce konu-kazanım tablosunun öğrencilere duyurulmasına karar verildi.",
-        "Performans ve proje görevlerinin standart 4 düzeyli dereceli puanlama anahtarı (rubrik) ile şeffaf biçimde değerlendirilmesi benimsendi.",
-        "Bilişim laboratuvarlarında bilgisayar zimmet, ağ güvenliği ve iş sağlığı kurallarının ilk ders haftasında öğrencilere tebliğ edilmesine karar verildi.",
-        "Bir sonraki zümre değerlendirme toplantısının 1. dönem sonunda yapılmasına karar verilerek toplantı sona erdirildi.",
+        "Yıllık planların Türkiye Yüzyılı Maarif Modeli öğrenme çıktılarına ve beceri adımlarına uygun hazırlanarak okul idaresine teslim edilmesi kararlaştırıldı.",
+        "Ortak yazılı sınavların açık uçlu ve uygulama destekli sorulardan oluşturulmasına; sınav analizi sonrasında %50 altında kalan kazanımlar için telafi çalışması yapılmasına karar verildi.",
+        "Performans ve proje görevlerinin 4 düzeyli dereceli puanlama anahtarı (rubrik) ile ölçülmesi ve ölçütlerin öğrencilere önceden duyurulması benimsendi.",
+        "DYK ve bireysel destek ihtiyacı olan öğrenciler için haftalık etüt saatlerinin rehberlik servisiyle koordineli yürütülmesine karar verildi.",
+        "Zümre başkanının okul müdürlüğünce yürütülen izleme ve rehberlik faaliyetlerine alan içi destek sunması kararlaştırıldı.",
       ],
       rubricCriteria: [],
       participants: [
@@ -280,6 +474,8 @@ export function createSampleDocument(templateId: TemplateId): EvrakDocument {
       ],
       extraBlankSignRows: 0,
       paperFont: "serif",
+      includeCallNotice: true,
+      showFooterPageInfo: true,
       updatedAt: nowIso,
     };
   }
@@ -308,16 +504,15 @@ export function createSampleDocument(templateId: TemplateId): EvrakDocument {
         "Açılış, tanışma ve yoklama.",
         "Okul kuralları, kılık-kıyafet düzeni ve ders başlama-bitiş saatlerinin hatırlatılması.",
         "Devam-devamsızlık yönetmeliği ve e-Okul Veli Bilgilendirme Sistemi (VBS) kullanımı.",
-        "1. dönem ortak sınav takvimi, ödev takibi ve evde çalışma alışkanlıkları.",
-        "Akran ilişkileri, dijital ekran süresi ve rehberlik servisi iş birliği.",
+        "1. dönem ortak yazılı sınav takvimi, süreç odaklı performans değerlendirmesi ve ödev takibi.",
+        "Akran ilişkileri, dijital ekran süresi, 6698 sayılı KVKK bilgilendirmesi ve rehberlik iş birliği.",
         "Velilerin görüş ve önerilerinin alınması, kapanış.",
       ],
       decisions: [
         "Velilerin haftalık olarak e-Okul VBS üzerinden öğrencilerinin devamsızlık ve sınav duyurularını takip etmeleri konusunda mutabık kalındı.",
         "Özürlü devamsızlık belgelerinin en geç beş iş günü içinde okul idaresine teslim edilmesi gerektiği hatırlatıldı.",
-        "Ortak yazılı sınavlardan önceki hafta öğrencilerin günlük tekrar planı oluşturmaları için evde uygun çalışma ortamı sağlanması kararlaştırıldı.",
-        "Bireysel akademik veya rehberlik desteğine ihtiyaç duyan öğrenciler için okul rehberlik servisiyle randevulu görüşme planlanmasına karar verildi.",
-        "Sınıf içi duyuruların yalnızca resmî okul kanalları ve belirlenen veli iletişim kuralları çerçevesinde paylaşılması benimsendi.",
+        "Ortak yazılı sınavlar öncesi öğrencilerin evde günlük tekrar planı oluşturmaları için uygun çalışma ortamı sağlanması kararlaştırıldı.",
+        "6698 sayılı KVKK kapsamında okul içi etkinlik fotoğraf/video paylaşımları için veli tercihlerinin yazılı alınmasına karar verildi.",
       ],
       rubricCriteria: [],
       participants: [
@@ -329,6 +524,8 @@ export function createSampleDocument(templateId: TemplateId): EvrakDocument {
       ],
       extraBlankSignRows: 5,
       paperFont: "serif",
+      kvkkConsentIncluded: true,
+      showFooterPageInfo: true,
       updatedAt: nowIso,
     };
   }
@@ -352,7 +549,7 @@ export function createSampleDocument(templateId: TemplateId): EvrakDocument {
       principalName: "Mustafa Yılmaz",
       principalTitle: "Okul Müdürü",
       summaryNote:
-        "Öğrenciler anlamsal HTML5 etiketleri, duyarlı (responsive) CSS yerleşimi ve temel erişilebilirlik ilkelerini kullanarak çok bölümlü bir tanıtım sayfası hazırlar ve kısa sözlü sunumla teslim eder.",
+        "Türkiye Yüzyılı Maarif Modeli süreç odaklı değerlendirme yaklaşımı uyarınca öğrenciler anlamsal HTML5, duyarlı CSS ve erişilebilirlik ilkelerini kullanarak çok bölümlü bir tanıtım sayfası hazırlar; çalışma öğrenme kanıtı olarak rubrikle değerlendirilir.",
       agenda: [
         "Anlamsal HTML5 belge yapısını kurallarına uygun oluşturur.",
         "CSS Flexbox/Grid kullanarak mobil ve masaüstü uyumlu sayfa yerleşimi tasarlar.",
@@ -360,9 +557,8 @@ export function createSampleDocument(templateId: TemplateId): EvrakDocument {
         "Proje dosyalarını düzenli klasör yapısıyla zamanında teslim eder ve sunar.",
       ],
       decisions: [
-        "Toplam değerlendirme 100 tam puan üzerinden yapılır; her ölçüt 4 düzeyde puanlanır.",
-        "Öğrencinin kaynak kodunu kendi yazdığını sözlü değerlendirmede açıklayabilmesi zorunludur.",
-        "Belirtilen teslim tarihinden sonra mazeretsiz gönderilen çalışmalarda zaman yönetimi puanı düşülür.",
+        "Değerlendirme ölçütleri çalışma öncesinde öğrencilere bildirilmiştir; sonuçlar sıralama/rekabet amacıyla kullanılmaz.",
+        "Öğrencinin kaynak kodunu kendi yazdığını sözlü değerlendirmede açıklayabilmesi esastır.",
       ],
       rubricCriteria: [
         {
@@ -416,51 +612,254 @@ export function createSampleDocument(templateId: TemplateId): EvrakDocument {
       ],
       extraBlankSignRows: 0,
       paperFont: "serif",
+      includeSelfPeerEval: true,
+      showFooterPageInfo: true,
+      updatedAt: nowIso,
+    };
+  }
+
+  if (templateId === "kulup") {
+    return {
+      id: createUid("doc"),
+      templateId: "kulup",
+      title: "Bilim ve Teknoloji Kulübü Açık Kaynak Atölyesi Planı",
+      authorityHeader: "T.C.\nKONYA VALİLİĞİ\nBozkır İlçe Millî Eğitim Müdürlüğü",
+      schoolName: "Bozkır Fen Lisesi Müdürlüğü",
+      academicYear: "2026-2027",
+      term: "2. Dönem",
+      subject: "Bilim, Fen ve Teknoloji Kulübü — Çevrimdışı Web ve Açık Kaynak Günü",
+      gradeClass: "9, 10 ve 11. Sınıf Kulüp Öğrencileri (32 Öğrenci)",
+      date: "2026-03-19",
+      time: "14:00",
+      location: "Okul Konferans Salonu ve Bilgisayar Laboratuvarı",
+      docNumber: "KLP-2026/04",
+      chairName: "Burak Özkan",
+      principalName: "Selim Acar",
+      principalTitle: "Okul Müdürü",
+      summaryNote:
+        "Amaç: Öğrencilerin açık kaynak yazılım kültürü, dijital gizlilik ve çevrimdışı çalışan eğitsel web araçları konusunda farkındalık kazanması. Araç-Gereç: Projeksiyon, 16 bilgisayar, yerel ağ anahtarı, basılı çalışma föyleri. Güvenlik: Etkinlik okul binası içinde danışman öğretmenler gözetiminde gerçekleştirilecektir.",
+      agenda: [
+        "14:00 – 14:20: Açılış konuşması ve açık kaynak lisanslarının (MIT, Apache-2.0) tanıtımı.",
+        "14:20 – 15:00: Öğrenci ekiplerinin geliştirdiği çevrimdışı ders araçlarının sunumu.",
+        "15:00 – 15:15: Ara ve sergi masalarının gezilmesi.",
+        "15:15 – 16:00: Uygulamalı mini atölye — 30 dakikada tek dosya erişilebilir web sayfası üretimi.",
+        "16:00 – 16:20: Değerlendirme, e-Okul Sosyal Etkinlik Modülü kayıtlarının işlenmesi ve kapanış.",
+      ],
+      decisions: [
+        "Etkinlik afişlerinin ve duyuru metninin 12 Mart 2026 tarihinde okul panolarında yayımlanmasına karar verildi.",
+        "Laboratuvar bilgisayarlarının etkinlikten bir gün önce çevrimdışı çalışma dosyalarıyla hazır hâle getirilmesi görevini teknik öğrenci ekibi üstlendi.",
+        "Katılımcı öğrencilerin yoklama, EK-5 ve 6698 sayılı KVKK onay belgelerinin kulüp dosyasında muhafaza edilmesine karar verildi.",
+      ],
+      rubricCriteria: [],
+      participants: [
+        { id: createUid("part"), name: "Burak Özkan", role: "Kulüp Danışman Öğretmeni" },
+        { id: createUid("part"), name: "Merve Kılıç", role: "Rehberlik Öğretmeni / Gözetmen" },
+        { id: createUid("part"), name: "Efe Çetin", role: "Kulüp Öğrenci Başkanı (11-B)" },
+        { id: createUid("part"), name: "Nisa Koç", role: "Atölye Koordinatörü (10-A)" },
+      ],
+      extraBlankSignRows: 2,
+      paperFont: "serif",
+      kvkkConsentIncluded: true,
+      showFooterPageInfo: true,
+      updatedAt: nowIso,
+    };
+  }
+
+  if (templateId === "sok") {
+    return {
+      id: createUid("doc"),
+      templateId: "sok",
+      title: "10-A Şubesi Kasım Ara Dönem ŞÖK Tutanağı",
+      authorityHeader: "T.C.\nKONYA VALİLİĞİ\nBozkır İlçe Millî Eğitim Müdürlüğü",
+      schoolName: "Bozkır Mesleki ve Teknik Anadolu Lisesi Müdürlüğü",
+      academicYear: "2026-2027",
+      term: "Kasım Ara Dönem",
+      subject: "10-A Şubesi Akademik Başarı, Devam ve BEP Değerlendirmesi",
+      gradeClass: "10-A Şubesi (28 Öğrenci)",
+      date: "2026-11-06",
+      time: "15:15",
+      location: "Öğretmenler Odası",
+      docNumber: "ŞÖK-2026/10A",
+      chairName: "Kemal Yıldırım (Müdür Yardımcısı)",
+      principalName: "Mustafa Yılmaz",
+      principalTitle: "Okul Müdürü",
+      summaryNote:
+        "MEB Eğitim Kurulları ve Zümreleri Yönergesi doğrultusunda 10-A şubesinde ders okutan tüm alan öğretmenleri ve okul rehber öğretmeninin katılımıyla 1. dönem ara değerlendirme Şube Öğretmenler Kurulu toplanmıştır.",
+      agenda: [
+        "Açılış, yoklama ve bir önceki ŞÖK kararlarının değerlendirilmesi.",
+        "10-A şubesinin dersler bazında akademik başarı durumunun ve 1. ortak yazılı sınav analizlerinin incelenmesi.",
+        "Türkiye Yüzyılı Maarif Modeli kapsamında süreç odaklı beceri gelişimi ve sınıf içi gözlemler.",
+        "Kaynaştırma / bütünleştirme kapsamındaki öğrenciler için Bireyselleştirilmiş Eğitim Programı (BEP) uyarlamalarının gözden geçirilmesi.",
+        "Devamsızlık riski taşıyan ve akademik desteğe ihtiyaç duyan öğrenciler için alınacak tedbirler.",
+        "Sosyal-kültürel etkinliklere katılım, sınıf içi uyum ve kapanış.",
+      ],
+      decisions: [
+        "1. ortak yazılı analizlerinde %50 başarı eşiğinin altında kalan öğrenme çıktıları için ilgili ders öğretmenlerince iki haftalık telafi tekrarları yapılmasına karar verildi.",
+        "BEP kapsamında eğitim gören öğrencilerin sınav ve performans görevlerinin BEP amaçlarına göre uyarlanarak bireysel gelişim dosyalarına işlenmesi kararlaştırıldı.",
+        "Devamsızlığı 5 günü aşan öğrencilerin velileri ile sınıf rehber öğretmeni ve rehberlik servisi tarafından ivedilikle görüşme yapılmasına karar verildi.",
+        "Sınıf düzeni, dijital cihaz kullanımı ve akran iletişimi konularında ders öğretmenlerinin ortak tutum sergilemesi benimsendi.",
+      ],
+      rubricCriteria: [],
+      participants: [
+        { id: createUid("part"), name: "Kemal Yıldırım", role: "Müdür Yardımcısı / Kurul Başkanı" },
+        { id: createUid("part"), name: "Elif Şahin", role: "10-A Sınıf Rehber Öğretmeni" },
+        { id: createUid("part"), name: "Merve Kılıç", role: "Rehber Öğretmen / Psikolojik Danışman" },
+        { id: createUid("part"), name: "Ahmet Kaya", role: "Bilişim Teknolojileri Öğretmeni" },
+        { id: createUid("part"), name: "Seda Aydın", role: "Türk Dili ve Edebiyatı Öğretmeni" },
+        { id: createUid("part"), name: "Murat Çetin", role: "Matematik Öğretmeni" },
+      ],
+      extraBlankSignRows: 2,
+      paperFont: "serif",
+      includeCallNotice: true,
+      showFooterPageInfo: true,
+      updatedAt: nowIso,
+    };
+  }
+
+  if (templateId === "analiz") {
+    return {
+      id: createUid("doc"),
+      templateId: "analiz",
+      title: "10-A Nesne Tabanlı Programlama 1. Sınav Analizi",
+      authorityHeader: "T.C.\nKONYA VALİLİĞİ\nBozkır İlçe Millî Eğitim Müdürlüğü",
+      schoolName: "Bozkır Mesleki ve Teknik Anadolu Lisesi Müdürlüğü",
+      academicYear: "2026-2027",
+      term: "1. Dönem",
+      subject: "Nesne Tabanlı Programlama — 1. Dönem 1. Ortak Yazılı Sınavı",
+      gradeClass: "10-A Şubesi",
+      date: "2026-11-04",
+      time: "10:40",
+      location: "10-A / Bilişim Laboratuvarı",
+      docNumber: "SA-2026/01",
+      chairName: "Ahmet Kaya",
+      principalName: "Mustafa Yılmaz",
+      principalTitle: "Okul Müdürü",
+      summaryNote:
+        "MEB Ölçme ve Değerlendirme Yönetmeliği kapsamında uygulanan ortak yazılı sınav 6 açık uçlu / uygulama sorusundan oluşmaktadır. Sonuçlar yalnızca öğrenme eksiklerini tespit edip telafi planlamak amacıyla analiz edilmiştir (sıralama amacıyla kullanılmaz).",
+      agenda: [
+        "Sınıf ve nesne kavramlarını kod üzerinde ayırt eder.",
+        "Yapıcı metot (constructor) ve kapsülleme ilkelerini uygular.",
+        "Kalıtım ve çok biçimlilik senaryolarında çıktı tahmini yapar.",
+      ],
+      decisions: [
+        "Başarı oranı %50'nin altında kalan 4. ve 5. sorulara ait kapsülleme ve kalıtım kazanımları için bir sonraki haftanın ilk ders saatinde uygulamalı telafi çalışması planlanmıştır.",
+        "Soru bazlı örnek çözümler tahtada öğrencilerin aktif katılımıyla yeniden incelenmiştir.",
+      ],
+      rubricCriteria: [],
+      participants: [
+        { id: createUid("part"), name: "Ahmet Kaya", role: "Bilişim Teknolojileri Öğretmeni" },
+        { id: createUid("part"), name: "Ayşe Demir", role: "Zümre Öğretmeni" },
+      ],
+      extraBlankSignRows: 0,
+      paperFont: "serif",
+      showFooterPageInfo: true,
+      examAnalysis: {
+        studentCount: 28,
+        questions: [
+          { id: createUid("q"), questionNo: "1", outcome: "Sınıf (Class) ve Nesne tanımlama", maxScore: 15, avgScore: 12.6 },
+          { id: createUid("q"), questionNo: "2", outcome: "Değişken ve metot kapsamı", maxScore: 15, avgScore: 11.4 },
+          { id: createUid("q"), questionNo: "3", outcome: "Yapıcı metot (Constructor) yazımı", maxScore: 20, avgScore: 13.8 },
+          { id: createUid("q"), questionNo: "4", outcome: "Erişim belirteçleri ve kapsülleme", maxScore: 20, avgScore: 8.6 },
+          { id: createUid("q"), questionNo: "5", outcome: "Kalıtım (Inheritance) uygulaması", maxScore: 15, avgScore: 6.4 },
+          { id: createUid("q"), questionNo: "6", outcome: "Hata ayıklama ve çıktı analizi", maxScore: 15, avgScore: 11.2 },
+        ],
+      },
+      updatedAt: nowIso,
+    };
+  }
+
+  if (templateId === "ek5") {
+    return {
+      id: createUid("doc"),
+      templateId: "ek5",
+      title: "Bilim Merkezi Gezisi EK-5 Veli İzin Belgesi",
+      authorityHeader: "T.C.\nKONYA VALİLİĞİ\nBozkır İlçe Millî Eğitim Müdürlüğü",
+      schoolName: "Bozkır Mesleki ve Teknik Anadolu Lisesi Müdürlüğü",
+      academicYear: "2026-2027",
+      term: "2. Dönem",
+      subject: "Konya Bilim Merkezi ve Teknoloji Sergisi Teknik Gezisi",
+      gradeClass: "10-A ve Bilişim Kulübü Öğrencileri",
+      date: "2026-04-17",
+      time: "08:30",
+      location: "Konya Bilim Merkezi",
+      docNumber: "EK5-2026/03",
+      chairName: "Burak Özkan",
+      principalName: "Mustafa Yılmaz",
+      principalTitle: "Okul Müdürü",
+      summaryNote:
+        "Millî Eğitim Bakanlığı Eğitim Kurumları Sosyal Etkinlikler Yönetmeliği hükümleri çerçevesinde, okulunuz/kulübünüz tarafından düzenlenen ve aşağıda bilgileri yer alan eğitsel gezi/etkinliğe velisi bulunduğum öğrencimin görevli öğretmenler gözetiminde katılmasına izin veriyorum.",
+      agenda: [
+        "Öğrenciler belirlenen buluşma saatinden 15 dakika önce okul bahçesinde hazır bulunacaktır.",
+        "Gezi boyunca sorumlu öğretmenlerin güvenlik ve hareket talimatlarına uyulacaktır.",
+      ],
+      decisions: [],
+      rubricCriteria: [],
+      participants: [
+        { id: createUid("part"), name: "Burak Özkan", role: "Kafile Başkanı / Danışman Öğretmen" },
+        { id: createUid("part"), name: "Ayşe Demir", role: "Refakatçi Öğretmen" },
+      ],
+      extraBlankSignRows: 0,
+      paperFont: "serif",
+      kvkkConsentIncluded: true,
+      showFooterPageInfo: false,
+      ek5Data: {
+        eventName: "Konya Bilim Merkezi ve Teknoloji Sergisi Teknik Gezisi",
+        destination: "Konya Bilim Merkezi — Selçuklu / Konya",
+        departureTime: "08:30",
+        returnTime: "16:30",
+        transportType: "Turizm Firması",
+        transportOther: "",
+        responsibleTeachers: "Burak Özkan, Ayşe Demir",
+        doublePerPage: false,
+      },
       updatedAt: nowIso,
     };
   }
 
   return {
     id: createUid("doc"),
-    templateId: "kulup",
-    title: "Bilim ve Teknoloji Kulübü Açık Kaynak Atölyesi Planı",
+    templateId: "kesim",
+    title: "Bilişim Teknolojilerinin Temelleri Ders Kesim Raporu",
     authorityHeader: "T.C.\nKONYA VALİLİĞİ\nBozkır İlçe Millî Eğitim Müdürlüğü",
-    schoolName: "Bozkır Fen Lisesi Müdürlüğü",
+    schoolName: "Bozkır Mesleki ve Teknik Anadolu Lisesi Müdürlüğü",
     academicYear: "2026-2027",
-    term: "2. Dönem",
-    subject: "Bilim, Fen ve Teknoloji Kulübü — Çevrimdışı Web ve Açık Kaynak Günü",
-    gradeClass: "9, 10 ve 11. Sınıf Kulüp Öğrencileri (32 Öğrenci)",
-    date: "2026-03-19",
-    time: "14:00",
-    location: "Okul Konferans Salonu ve Bilgisayar Laboratuvarı",
-    docNumber: "KLP-2026/04",
-    chairName: "Burak Özkan",
-    principalName: "Selim Acar",
+    term: "Sene Sonu",
+    subject: "Bilişim Teknolojilerinin Temelleri",
+    gradeClass: "9-A ve 9-B Şubeleri",
+    date: "2027-06-18",
+    time: "11:00",
+    location: "Bilişim Atölyesi",
+    docNumber: "DKR-2027/09",
+    chairName: "Ahmet Kaya",
+    principalName: "Mustafa Yılmaz",
     principalTitle: "Okul Müdürü",
     summaryNote:
-      "Amaç: Öğrencilerin açık kaynak yazılım kültürü, dijital gizlilik ve çevrimdışı çalışan eğitsel web araçları konusunda farkındalık kazanması. Araç-Gereç: Projeksiyon, 16 bilgisayar, yerel ağ anahtarı, basılı çalışma föyleri. Güvenlik: Etkinlik okul binası içinde danışman öğretmenler gözetiminde gerçekleştirilecektir.",
+      "2026-2027 eğitim-öğretim yılı boyunca 9-A ve 9-B şubelerinde okutulan Bilişim Teknolojilerinin Temelleri dersi, ünitelendirilmiş yıllık plan ve Türkiye Yüzyılı Maarif Modeli öğrenme çıktıları doğrultusunda uygulamalı atölye temrinleriyle tamamlanmıştır.",
     agenda: [
-      "14:00 – 14:20: Açılış konuşması ve açık kaynak lisanslarının (MIT, Apache-2.0) tanıtımı.",
-      "14:20 – 15:00: Öğrenci ekiplerinin geliştirdiği çevrimdışı ders araçlarının sunumu.",
-      "15:00 – 15:15: Ara ve sergi masalarının gezilmesi.",
-      "15:15 – 16:00: Uygulamalı mini atölye — 30 dakikada tek dosya erişilebilir web sayfası üretimi.",
-      "16:00 – 16:20: Değerlendirme, katılım belgelerinin takdimi ve kapanış.",
+      "1. Öğrenme Birimi: Donanım Bileşenleri ve İşletim Sistemleri",
+      "2. Öğrenme Birimi: Kelime İşlemci, Elektronik Tablo ve Sunum Uygulamaları",
+      "3. Öğrenme Birimi: Temel Ağ Kavramları ve Dijital Güvenlik",
     ],
     decisions: [
-      "Etkinlik afişlerinin ve duyuru metninin 12 Mart 2026 tarihinde okul panolarında yayımlanmasına karar verildi.",
-      "Laboratuvar bilgisayarlarının etkinlikten bir gün önce çevrimdışı çalışma dosyalarıyla hazır hâle getirilmesi görevini teknik öğrenci ekibi üstlendi.",
-      "Katılımcı öğrencilerin yoklama ve imza çizelgelerinin etkinlik sonunda kulüp dosyasına eklenmesine karar verildi.",
-      "Etkinlik sonrası özet raporun ve çekilen okul içi fotoğrafların (veli izin belgeleri kontrol edilerek) okul web sitesinde paylaşılması planlandı.",
+      "Atölye bilgisayarlarının yaz bakımı ve donanım envanter sayımının sene sonu mesleki çalışma haftasında yapılması önerilmektedir.",
+      "Gelecek eğitim-öğretim yılında temel ağ güvenliği uygulamalarına ayrılan ders saatinin pekiştirici örneklerle artırılması zümreye önerilmektedir.",
     ],
     rubricCriteria: [],
     participants: [
-      { id: createUid("part"), name: "Burak Özkan", role: "Kulüp Danışman Öğretmeni" },
-      { id: createUid("part"), name: "Merve Kılıç", role: "Rehberlik Öğretmeni / Gözetmen" },
-      { id: createUid("part"), name: "Efe Çetin", role: "Kulüp Öğrenci Başkanı (11-B)" },
-      { id: createUid("part"), name: "Nisa Koç", role: "Atölye Koordinatörü (10-A)" },
+      { id: createUid("part"), name: "Ahmet Kaya", role: "Bilişim Teknolojileri Öğretmeni" },
     ],
-    extraBlankSignRows: 2,
+    extraBlankSignRows: 0,
     paperFont: "serif",
+    showFooterPageInfo: true,
+    kesimData: {
+      plannedHours: 108,
+      taughtHours: 108,
+      curriculumCompletionPct: 100,
+      totalStudents: 56,
+      passingStudents: 53,
+      uncoveredTopicsReason: "Yıllık planda yer alan tüm konu ve kazanımlar süresinde işlenmiştir.",
+      textbookStatus: "MEB Bilişim Teknolojileri Temelleri ders kitabı ve atölye föyleri kullanılmıştır.",
+    },
     updatedAt: nowIso,
   };
 }
@@ -481,6 +880,7 @@ export function switchTemplatePreservingMeta(
     principalName: current.principalName.trim() ? current.principalName : fresh.principalName,
     principalTitle: current.principalTitle.trim() ? current.principalTitle : fresh.principalTitle,
     paperFont: current.paperFont,
+    showFooterPageInfo: current.showFooterPageInfo ?? fresh.showFooterPageInfo,
     updatedAt: new Date().toISOString(),
   };
 }

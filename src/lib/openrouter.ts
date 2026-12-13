@@ -154,7 +154,7 @@ export function buildOfficialDraftPrompt(
   };
 
   return [
-    "Türkiye Millî Eğitim Bakanlığı (MEB) resmi okul yazışma diline uygun, açık, sade ve somut Türkçe içerik üret.",
+    "Türkiye Millî Eğitim Bakanlığı (MEB) resmi okul yazışma diline ve Türkiye Yüzyılı Maarif Modeli terminolojisine uygun, açık, sade ve somut Türkçe içerik üret.",
     `Belge türü: ${def.officialTitle}`,
     `Okul: ${doc.schoolName.trim() || "Belirtilmedi"}`,
     `Eğitim-Öğretim Yılı: ${doc.academicYear || "2026-2027"} | Dönem: ${doc.term}`,

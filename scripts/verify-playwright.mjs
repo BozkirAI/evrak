@@ -100,19 +100,23 @@ async function main() {
       await page.reload({ waitUntil: "networkidle" });
       await page.waitForSelector('[data-testid="a4-sheet"]');
 
-      // 2. Verify all 4 official templates & A4 titles
+      // 2. Verify all 8 official templates & A4 titles
       const templateChecks = [
         { btn: "Zümre Tutanağı", expected: "ZÜMRE ÖĞRETMENLER KURULU TOPLANTI TUTANAĞI" },
         { btn: "Veli Toplantısı", expected: "VELİ TOPLANTISI TUTANAĞI VE İMZA ÇİZELGESİ" },
         { btn: "Performans Rubriği", expected: "DERS İÇİ PERFORMANS VE PROJE DEĞERLENDİRME RUBRİĞİ" },
         { btn: "Kulüp / Etkinlik", expected: "ÖĞRENCİ KULÜBÜ VE ETKİNLİK PLAN FORMU" },
+        { btn: "ŞÖK Tutanağı", expected: "ŞUBE ÖĞRETMENLER KURULU (ŞÖK) TOPLANTI TUTANAĞI" },
+        { btn: "Sınav Analizi", expected: "ORTAK YAZILI SINAV ANALİZ VE DEĞERLENDİRME RAPORU" },
+        { btn: "EK-5 Veli İzin", expected: "MEB SOSYAL ETKİNLİKLER YÖNETMELİĞİ EK-5 VELİ İZİN BELGESİ" },
+        { btn: "Ders Kesim Raporu", expected: "DÖNEM / YIL SONU DERS KESİM RAPORU" },
       ];
       for (const tc of templateChecks) {
         await page.getByRole("button", { name: new RegExp(tc.btn, "i") }).click();
         const sheetText = await page.getByTestId("a4-sheet").innerText();
         assert(sheetText.includes(tc.expected), `A4 sheet missing title: ${tc.expected}`);
       }
-      console.log("PASS: All 4 official templates render accurately on A4 preview.");
+      console.log("PASS: All 8 official templates render accurately on A4 preview.");
 
       // 3. Test live editing & dynamic participant/agenda rows
       await page.getByRole("button", { name: /Zümre Tutanağı/i }).click();
@@ -276,20 +280,20 @@ async function main() {
       await gifPage.evaluate(() => window.scrollTo(0, 175));
       await sleep(180);
       await snap(3);
-      // Scene 3: Switch to Veli Toplantısı
+      // Scene 3: Switch to ŞÖK Tutanağı
       await gifPage.evaluate(() => window.scrollTo(0, 0));
-      await gifPage.getByRole("button", { name: /Veli Toplantısı/i }).click();
+      await gifPage.getByRole("button", { name: /ŞÖK Tutanağı/i }).click();
       await sleep(220);
       await snap(4);
-      // Scene 4: Switch to Performans Rubriği
-      await gifPage.getByRole("button", { name: /Performans Rubriği/i }).click();
+      // Scene 4: Switch to Sınav Analizi
+      await gifPage.getByRole("button", { name: /Sınav Analizi/i }).click();
       await sleep(220);
       await gifPage.evaluate(() => window.scrollTo(0, 160));
       await sleep(180);
       await snap(4);
-      // Scene 5: Switch to Kulüp / Etkinlik
+      // Scene 5: Switch to EK-5 Veli İzin
       await gifPage.evaluate(() => window.scrollTo(0, 0));
-      await gifPage.getByRole("button", { name: /Kulüp \/ Etkinlik/i }).click();
+      await gifPage.getByRole("button", { name: /EK-5 Veli İzin/i }).click();
       await sleep(220);
       await snap(3);
       // Scene 6: Toggle OLED Dark Mode (UI goes pitch black while A4 stays crisp white!)

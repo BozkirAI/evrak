@@ -594,6 +594,7 @@ button:disabled {
   }
 
   .a4-sheet {
+    display: block !important;
     width: 100% !important;
     min-height: auto !important;
     padding: 0 !important;
